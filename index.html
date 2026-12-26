@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3f6f8" />
+  <title>LifeSafe Tap</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>+</span></div>
+        <div><strong>LifeSafe</strong><small>TAP</small></div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3Z"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-view="incident" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 3 2 21h20Zm0 6v5m0 3v2"/></svg>
+          Report incident
+        </button>
+        <button class="nav-item" data-view="routing" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 20V4m0 4h7l3 4h6M4 16h6l3-4"/></svg>
+          Trauma routing
+        </button>
+        <button class="nav-item" data-view="handoff" type="button">
+          <svg viewBox="0 0 24 24"><path d="M6 3h12v18H6Zm3 4h6M9 11h6m-6 4h4"/></svg>
+          Pre-arrival packet
+        </button>
+      </nav>
+      <div class="network-status">
+        <span class="network-dot"></span>
+        <div><small>NETWORK</small><strong id="networkStatus">Offline ready</strong></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p id="pageEyebrow">EMERGENCY RESPONSE</p>
+          <h1 id="pageTitle">Command dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <span class="location-chip">
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-6.7 7-12A7 7 0 1 0 5 9c0 5.3 7 12 7 12Zm0-9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5Z"/></svg>
+            <span id="headerLocation">Detecting location</span>
+          </span>
+          <button class="avatar" type="button">BR</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="dashboard-grid">
+          <article class="incident-panel">
+            <div class="panel-heading">
+              <div><small>QUICK ACTION</small><h2>Report an accident</h2></div>
+              <span class="golden-hour">Golden hour</span>
+            </div>
+            <button class="one-tap" id="oneTapButton" type="button">
+              <span class="tap-ring ring-a"></span>
+              <span class="tap-ring ring-b"></span>
+              <span class="tap-content">
+                <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg>
+                <strong>One-tap</strong>
+                <small>Report incident</small>
+              </span>
+            </button>
+            <p class="one-tap-note">Captures location, starts the countdown and creates an offline assistance record.</p>
+          </article>
+
+          <article class="status-panel">
+            <div class="panel-heading">
+              <div><small>ACTIVE INCIDENT</small><h2>Response status</h2></div>
+              <span class="status-live"><i></i> Live</span>
+            </div>
+            <div class="countdown">
+              <div class="timer-ring">
+                <div><strong id="timerMinutes">24</strong><span>MIN LEFT</span></div>
+              </div>
+              <div class="incident-facts">
+                <div><small>ELAPSED</small><strong id="elapsedTime">00:00</strong></div>
+                <div><small>VICTIMS</small><strong id="victimCount">—</strong></div>
+                <div><small>SEVERITY</small><strong id="severityLabel">Not set</strong></div>
+              </div>
+            </div>
+            <div class="timeline">
+              <div class="step complete"><span>1</span><div><strong>Incident reported</strong><small id="reportedAt">Waiting</small></div></div>
+              <div class="step" id="routingStep"><span>2</span><div><strong>Hospital routing</strong><small>Calculating fastest trauma centre</small></div></div>
+              <div class="step" id="handoffStep"><span>3</span><div><strong>Pre-arrival packet</strong><small>Awaiting patient details</small></div></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="dashboard-bottom">
+          <article class="metric-card">
+            <span class="metric-icon red">
+              <svg viewBox="0 0 24 24"><path d="M12 21s7-6.7 7-12A7 7 0 1 0 5 9c0 5.3 7 12 7 12Z"/></svg>
+            </span>
+            <div><small>YOUR LOCATION</small><strong id="locationText">Acquiring GPS</strong></div>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon blue">
+              <svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M5 5l14 14M19 5 5 19"/></svg>
+            </span>
+            <div><small>NEAREST TRAUMA CENTRE</small><strong id="hospitalText">Route pending</strong></div>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon green">
+              <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0Zm3-1 3 3 7-7"/></svg>
+            </span>
+            <div><small>REPORT QUEUE</small><strong id="queueText">0 queued</strong></div>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon gold">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 .9-5 4.8 1.2 6.8L12 17.4l-6.2 3.1L7 13.7 2 8.9l7-.9Z"/></svg>
+            </span>
+            <div><small>BYSTANDER REWARD</small><strong id="rewardText">250 points</strong></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="incidentView">
+        <div class="form-layout">
+          <article class="large-panel">
+            <div class="panel-heading"><div><small>INCIDENT DETAILS</small><h2>Scene assessment</h2></div></div>
+            <div class="form-grid">
+              <fieldset>
+                <legend>Number of victims</legend>
+                <div class="choice-grid" id="victimChoices">
+                  <button type="button" data-value="1">1</button>
+                  <button type="button" data-value="2">2</button>
+                  <button type="button" data-value="3">3+</button>
+                  <button type="button" data-value="Unknown">?</button>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Severity</legend>
+                <div class="severity-grid" id="severityChoices">
+                  <button type="button" data-value="Critical"><i class="critical"></i>Critical</button>
+                  <button type="button" data-value="Serious"><i class="serious"></i>Serious</button>
+                  <button type="button" data-value="Minor"><i class="minor"></i>Minor</button>
+                </div>
+              </fieldset>
+              <label class="wide">Additional information<textarea id="incidentNotes" placeholder="Visible injuries, blocked road, fire, or immediate hazards"></textarea></label>
+            </div>
+            <button class="primary-action" id="createRecord" type="button">Create assistance record</button>
+          </article>
+          <aside class="guidance-panel">
+            <small>BEFORE HELP ARRIVES</small>
+            <h2>Protect the scene</h2>
+            <ol>
+              <li><span>1</span><div><strong>Make the area safe</strong><small>Use hazard lights and keep distance from traffic.</small></div></li>
+              <li><span>2</span><div><strong>Do not move victims</strong><small>Unless immediate danger requires it.</small></div></li>
+              <li><span>3</span><div><strong>Share one clear location</strong><small>Stay at the safest point near the scene.</small></div></li>
+            </ol>
+            <div class="emergency-note"><strong>112</strong><span>National emergency number</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="routingView">
+        <div class="routing-layout">
+          <article class="map-panel">
+            <div class="map-grid"></div>
+            <div class="route-line"></div>
+            <div class="map-point scene-point"><span></span><b>Scene</b></div>
+            <div class="map-point hospital-point"><span>+</span><b id="mapHospitalName">District Trauma Centre</b></div>
+            <div class="route-summary">
+              <small>FASTEST PM-RAHAT-AWARE ROUTE</small>
+              <strong id="routeSummary">Trauma centre selected by travel time</strong>
+              <div><span id="routeDistance">4.8 km</span><i></i><span id="routeTime">12 min</span></div>
+              <div class="route-source">Routing: OpenStreetMap + OSRM · Beds: live hospital status</div>
+            </div>
+          </article>
+          <article class="hospital-list">
+            <div class="panel-heading"><div><small>TRAUMA ROUTING</small><h2>Available centres</h2></div></div>
+            <button class="hospital-option selected" type="button">
+              <span class="hospital-rank">1</span><div><strong>District Trauma Centre</strong><small><i class="beds"></i> 4 emergency beds</small></div><b>12 min</b>
+            </button>
+            <button class="hospital-option" type="button">
+              <span class="hospital-rank">2</span><div><strong>Government General Hospital</strong><small><i class="beds"></i> 2 emergency beds</small></div><b>16 min</b>
+            </button>
+            <button class="hospital-option" type="button">
+              <span class="hospital-rank">3</span><div><strong>Subdistrict Hospital</strong><small><i class="limited"></i> Limited capacity</small></div><b>21 min</b>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="handoffView">
+        <div class="handoff-layout">
+          <article class="packet-panel">
+            <div class="packet-heading">
+              <div><small>PRE-ARRIVAL eDAR PACKET</small><h2>Digital patient handoff</h2></div>
+              <span class="packet-status" id="packetStatus">PENDING</span>
+            </div>
+            <div class="packet-grid">
+              <div><small>INCIDENT ID</small><strong id="incidentId">LS-NEW</strong></div>
+              <div><small>LOCATION</small><strong id="packetLocation">Not captured</strong></div>
+              <div><small>VICTIMS</small><strong id="packetVictims">Not set</strong></div>
+              <div><small>SEVERITY</small><strong id="packetSeverity">Not set</strong></div>
+              <div><small>DESTINATION</small><strong>District Trauma Centre</strong></div>
+              <div><small>ETA</small><strong>12 minutes</strong></div>
+            </div>
+            <button class="primary-action" id="sendPacket" type="button">Send handoff packet</button>
+          </article>
+          <article class="auth-panel">
+            <small>POLICE AUTHENTICATION</small>
+            <h2>eDAR countdown</h2>
+            <div class="auth-time"><strong id="authHours">24</strong><span>HOURS</span></div>
+            <p>Structured patient information is sent before arrival to reduce administrative delay.</p>
+            <div class="auth-state"><i></i><span id="authState">Awaiting handoff</span></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="incidentModal">
+    <section class="incident-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+      <small>ACCIDENT REPORT INITIATED</small>
+      <h2 id="modalTitle">Incident record created</h2>
+      <div class="record-details">
+        <div><span>Incident ID</span><strong id="modalId">LS-000000</strong></div>
+        <div><span>Captured at</span><strong id="modalTime">Just now</strong></div>
+        <div><span>Location</span><strong id="modalLocation">GPS pending</strong></div>
+        <div><span>Reward eligibility</span><strong>+250 rescue points</strong></div>
+      </div>
+      <button class="primary-action" id="openAssessment" type="button">Continue scene assessment</button>
+      <button class="sms-action" id="smsFallback" type="button">Send by SMS fallback</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

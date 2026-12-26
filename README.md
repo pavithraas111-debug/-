@@ -1,3 +1,21 @@
+# LifeSafe Tap
+
+An offline-first emergency response dashboard for road accidents in India.
+
+Features include one-tap incident reporting, victim and severity assessment,
+GPS capture, report queueing, SMS fallback, trauma-centre routing, pre-arrival
+eDAR packets, a 24-hour police authentication countdown, and bystander rewards.
+
+## Run
+
+```powershell
+python server.py
+```
+
+Open `http://localhost:8080`.
+
+---
+
 # SSH Honeypot Monitor
 
 A Python-based security monitoring tool that tracks failed SSH login attempts and enriches them with geolocation data for SIEM integration and threat mapping.
