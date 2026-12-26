@@ -174,7 +174,7 @@
               <small>FASTEST PM-RAHAT-AWARE ROUTE</small>
               <strong id="routeSummary">Trauma centre selected by travel time</strong>
               <div><span id="routeDistance">4.8 km</span><i></i><span id="routeTime">12 min</span></div>
-              <div class="route-source">Routing: OpenStreetMap + OSRM · Beds: live hospital status</div>
+              <div class="route-source">Routing: OpenStreetMap + OSRM · Bed feed integration required</div>
             </div>
           </article>
           <article class="hospital-list">
@@ -196,7 +196,7 @@
         <div class="handoff-layout">
           <article class="packet-panel">
             <div class="packet-heading">
-              <div><small>PRE-ARRIVAL eDAR PACKET</small><h2>Digital patient handoff</h2></div>
+              <div><small>PRE-ARRIVAL eDAR + TMS 2.0 PACKET</small><h2>Digital patient handoff</h2></div>
               <span class="packet-status" id="packetStatus">PENDING</span>
             </div>
             <div class="packet-grid">
@@ -207,12 +207,16 @@
               <div><small>DESTINATION</small><strong>District Trauma Centre</strong></div>
               <div><small>ETA</small><strong>12 minutes</strong></div>
             </div>
+            <div class="recipient-status">
+              <div><i class="recipient hospital"></i><span><small>HOSPITAL ALERT</small><strong id="hospitalAlertStatus">Not sent</strong></span></div>
+              <div><i class="recipient police"></i><span><small>POLICE eDAR</small><strong id="policeAlertStatus">Not sent</strong></span></div>
+            </div>
             <button class="primary-action" id="sendPacket" type="button">Send handoff packet</button>
           </article>
           <article class="auth-panel">
             <small>POLICE AUTHENTICATION</small>
             <h2>eDAR countdown</h2>
-            <div class="auth-time"><strong id="authHours">24</strong><span>HOURS</span></div>
+            <div class="auth-time"><strong id="authHours">24</strong><span>HOURS · 24/7 TIMER</span></div>
             <p>Structured patient information is sent before arrival to reduce administrative delay.</p>
             <div class="auth-state"><i></i><span id="authState">Awaiting handoff</span></div>
           </article>
@@ -231,6 +235,24 @@
         <div><span>Captured at</span><strong id="modalTime">Just now</strong></div>
         <div><span>Location</span><strong id="modalLocation">GPS pending</strong></div>
         <div><span>Reward eligibility</span><strong>+250 rescue points</strong></div>
+      </div>
+      <div class="quick-assessment" id="quickAssessment">
+        <fieldset>
+          <legend>Victims</legend>
+          <div class="choice-grid">
+            <button type="button" data-victims="1">1</button>
+            <button type="button" data-victims="2">2</button>
+            <button type="button" data-victims="3+">3+</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Severity</legend>
+          <div class="severity-grid">
+            <button type="button" data-severity="Critical"><i class="critical"></i>Critical</button>
+            <button type="button" data-severity="Serious"><i class="serious"></i>Serious</button>
+            <button type="button" data-severity="Minor"><i class="minor"></i>Minor</button>
+          </div>
+        </fieldset>
       </div>
       <button class="primary-action" id="openAssessment" type="button">Continue scene assessment</button>
       <button class="sms-action" id="smsFallback" type="button">Send by SMS fallback</button>

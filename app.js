@@ -124,10 +124,12 @@ updateAuthCountdown();
 $("#oneTapButton").addEventListener("click", () => {
   const id = `LS-${Date.now().toString().slice(-6)}`;
   const now = new Date();
+  const timestamp = now.toISOString();
+  sessionStorage.setItem("lifeSafeLastIncident", JSON.stringify({ id, timestamp }));
   startTimer();
   $("#modalId").textContent = id;
   $("#incidentId").textContent = id;
-  $("#modalTime").textContent = now.toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" });
+  $("#modalTime").textContent = now.toLocaleString([], { dateStyle:"medium", timeStyle:"medium" });
   $("#reportedAt").textContent = now.toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" });
   $("#routingStep").classList.add("complete");
   $("#handoffStep").classList.remove("complete");
@@ -144,6 +146,22 @@ $("#modalClose").addEventListener("click", () => $("#incidentModal").classList.r
 $("#openAssessment").addEventListener("click", () => {
   $("#incidentModal").classList.remove("open");
   switchView("incident");
+});
+
+document.querySelectorAll("#quickAssessment [data-victims]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("#quickAssessment [data-victims]").forEach((item) => item.classList.remove("selected"));
+    button.classList.add("selected");
+    selectedVictims = button.dataset.victims;
+  });
+});
+
+document.querySelectorAll("#quickAssessment [data-severity]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("#quickAssessment [data-severity]").forEach((item) => item.classList.remove("selected"));
+    button.classList.add("selected");
+    selectedSeverity = button.dataset.severity;
+  });
 });
 
 document.querySelectorAll("#victimChoices button").forEach((button) => {
@@ -200,6 +218,9 @@ $("#sendPacket").addEventListener("click", () => {
   $("#packetStatus").classList.add("sent");
   $("#authState").textContent = "Handoff transmitted";
   $(".auth-state i").classList.add("sent");
+  $("#hospitalAlertStatus").textContent = "Expected arrival sent";
+  $("#policeAlertStatus").textContent = "Geo-tagged details sent";
+  document.querySelectorAll(".recipient-status i").forEach((indicator) => indicator.classList.add("sent"));
   notifyResponse("Pre-arrival eDAR packet sent to hospital and police.");
   showToast("Pre-arrival handoff packet sent");
 });

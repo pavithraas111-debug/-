@@ -4,7 +4,18 @@ An offline-first emergency response dashboard for road accidents in India.
 
 Features include one-tap incident reporting, victim and severity assessment,
 GPS capture, report queueing, SMS fallback, trauma-centre routing, pre-arrival
-eDAR packets, a 24-hour police authentication countdown, and bystander rewards.
+eDAR packets, TMS 2.0 handoff details, hospital/police alert status, a 24/7
+police authentication countdown, and bystander rewards.
+
+## Requirement coverage
+
+- One-tap incident creation captures GPS, timestamp, victim count, severity, notes and reward eligibility.
+- Offline reports are stored locally and automatically sync when connectivity returns.
+- SMS fallback opens a pre-filled `sms:112` message with incident and location details.
+- Routing UI supports OpenStreetMap/OSRM travel-time routing and hospital selection.
+- Live PM-RAHAT hospital-bed feeds require a production hospital data integration.
+- Pre-arrival packets include TMS 2.0/eDAR fields, a continuous 24/7 countdown, hospital alert status and police geo-tag status.
+- Actual hospital/police delivery requires approved 108/112, district trauma-centre and eDAR service endpoints.
 
 ## Run
 
